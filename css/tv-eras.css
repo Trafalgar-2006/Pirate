@@ -1,0 +1,670 @@
+/* ============================================================
+   REWINDTV — ERA-ACCURATE TV DESIGNS
+   Each decade gets a completely different TV physical design
+   Loaded AFTER home.css — overrides TV body/bezel/screen per era
+   ============================================================ */
+
+/* ============================================================
+   SHARED TV LAYOUT VARS (overridden per era)
+   ============================================================ */
+
+#tv-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  max-width: 78vw;
+}
+
+/* ============================================================
+   ╔══════════════════════════════════╗
+   ║  90s ERA — CHUNKY WOOD-PANEL CRT ║
+   ╚══════════════════════════════════╝
+   Inspiration: JVC AV-27D105, Samsung colour TVs
+   - Huge boxy cabinet, almost square
+   - Dark charcoal/brown plastic housing
+   - Wood-grain side strips
+   - Very thick bezel, rounded corners
+   - Big physical channel/volume knobs
+   - Channel LED display on front
+   - Curved screen with heavy vignette
+   - Stubby feet underneath
+============================================================ */
+
+body.era-90s #tv-body {
+  max-width: 760px;
+  aspect-ratio: 4 / 3.8;              /* Tall and boxy */
+  background:
+    /* wood grain strips on sides */
+    linear-gradient(90deg,
+      #2a1a0e 0%, #2a1a0e 7%,
+      #1c1c24 7%, #111118 60%,
+      #1c1c24 93%, #2a1a0e 93%, #2a1a0e 100%
+    );
+  border-radius: 22px 22px 26px 26px;
+  padding: 36px 52px 68px;            /* Huge side padding for wood panels */
+  box-shadow:
+    0 24px 70px rgba(0,0,0,0.95),
+    0 6px 0 #0a0508,
+    0 8px 0 #060304,
+    inset 0 2px 0 rgba(255,255,255,0.04),
+    inset 0 0 100px rgba(0,0,0,0.6);
+  border: 2px solid #0a080c;
+  position: relative;
+}
+
+/* Wood grain texture on sides */
+body.era-90s #tv-body::before {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  left: 0;
+  width: 52px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      rgba(255,160,60,0.03) 2px,
+      transparent 4px,
+      rgba(0,0,0,0.1) 6px
+    ),
+    linear-gradient(90deg, #3d2210 0%, #2a1a0e 100%);
+  border-radius: 22px 0 0 26px;
+}
+
+body.era-90s #tv-body::after {
+  content: '';
+  position: absolute;
+  top: 0; bottom: 0;
+  right: 0;
+  width: 52px;
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0px,
+      rgba(255,160,60,0.03) 2px,
+      transparent 4px,
+      rgba(0,0,0,0.1) 6px
+    ),
+    linear-gradient(90deg, #2a1a0e 0%, #3d2210 100%);
+  border-radius: 0 22px 26px 0;
+}
+
+/* 90s bezel — very thick, charcoal grey, rounded */
+body.era-90s #tv-bezel {
+  background: linear-gradient(160deg, #1a1a22 0%, #0e0e16 100%);
+  border-radius: 14px 14px 16px 16px;
+  padding: 20px;                       /* Thick bezel */
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.9),
+    inset 0 3px 6px rgba(255,255,255,0.03),
+    inset 4px 0 8px rgba(0,0,0,0.6),
+    inset -4px 0 8px rgba(0,0,0,0.6);
+  border: 3px solid #080810;
+}
+
+/* 90s screen — heavily curved, strong vignette */
+body.era-90s #tv-screen {
+  border-radius: 14px;
+  transform: perspective(400px) rotateX(1.5deg);
+  box-shadow:
+    inset 0 0 60px rgba(0,0,0,0.85),   /* heavy screen curve */
+    0 0 30px var(--crt-glow),
+    0 0 60px rgba(57,255,20,0.08),
+    inset 0 0 0 2px rgba(57,255,20,0.06);
+}
+
+/* 90s front panel controls */
+body.era-90s #tv-controls-row {
+  bottom: 18px;
+  gap: 14px;
+}
+
+/* Bigger knobs for 90s */
+body.era-90s .tv-knob {
+  width: 18px;
+  height: 18px;
+  background: radial-gradient(circle at 35% 30%, #2c2c3c, #0a0a16);
+  border: 2px solid #060612;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.9);
+}
+
+/* 90s LED channel display — above screen on body */
+body.era-90s #tv-body .led-display {
+  position: absolute;
+  top: 14px;
+  right: 60px;
+  font-family: var(--font-crt);
+  font-size: 1.1rem;
+  color: #ff3300;
+  text-shadow: 0 0 6px #ff3300, 0 0 12px rgba(255,51,0,0.5);
+  letter-spacing: 0.05em;
+  background: #04000a;
+  padding: 2px 8px;
+  border: 1px solid #1a0008;
+}
+
+/* 90s antenna — taller, more prominent */
+body.era-90s #antenna {
+  height: 42px;
+  top: -42px;
+  background: linear-gradient(to top, #2a1a0e, #3a2a1a);
+}
+
+/* Stubby feet — 90s only, hidden otherwise */
+.tv-feet {
+  display: none;
+}
+
+body.era-90s #tv-body .tv-feet {
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 60%;
+}
+
+body.era-90s .tv-foot {
+  width: 16px;
+  height: 12px;
+  background: linear-gradient(180deg, #1c1208, #0e0a04);
+  border-radius: 2px 2px 4px 4px;
+  box-shadow: 0 3px 4px rgba(0,0,0,0.7);
+}
+
+/* 90s channel info bar — dark brown */
+body.era-90s #channel-info-bar {
+  max-width: 760px;
+  background: #0e0808;
+  border-color: #1a0c0c;
+}
+
+
+/* ============================================================
+   ╔══════════════════════════════════╗
+   ║  00s ERA — SLEEK GREY CRT       ║
+   ╚══════════════════════════════════╝
+   Inspiration: Samsung CS-21S8, LG Flatron CRTs
+   - Medium cabinet, more refined
+   - Silver/charcoal plastic housing
+   - Medium bezel, slightly rounded
+   - Fewer visible knobs (just buttons)
+   - Flatter top, side vents
+   - Standard 4:3
+   - Speaker grilles on sides
+============================================================ */
+
+body.era-00s #tv-body {
+  max-width: 800px;
+  aspect-ratio: 4 / 3.4;
+  background: linear-gradient(160deg,
+    #252530 0%,
+    #1a1a28 30%,
+    #141420 70%,
+    #101018 100%
+  );
+  border-radius: 14px 14px 18px 18px;
+  padding: 28px 40px 58px;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.9),
+    0 4px 0 #080814,
+    inset 0 1px 0 rgba(255,255,255,0.05),
+    inset 0 0 80px rgba(0,0,0,0.5);
+  border: 1px solid #12121e;
+}
+
+/* Speaker vent lines on sides */
+body.era-00s #tv-body::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  bottom: 25%;
+  left: 8px;
+  width: 18px;
+  background: repeating-linear-gradient(
+    0deg,
+    #08080e 0px, #08080e 2px,
+    #111120 2px, #111120 5px
+  );
+  border-radius: 2px;
+}
+
+body.era-00s #tv-body::after {
+  content: '';
+  position: absolute;
+  top: 20%;
+  bottom: 25%;
+  right: 8px;
+  width: 18px;
+  background: repeating-linear-gradient(
+    0deg,
+    #08080e 0px, #08080e 2px,
+    #111120 2px, #111120 5px
+  );
+  border-radius: 2px;
+}
+
+/* 00s bezel — medium thickness, silver trim */
+body.era-00s #tv-bezel {
+  background: linear-gradient(145deg, #1e1e2c 0%, #0c0c18 100%);
+  border-radius: 8px 8px 10px 10px;
+  padding: 14px;
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,0.8),
+    inset 0 2px 4px rgba(255,255,255,0.04),
+    inset 2px 0 6px rgba(0,0,0,0.4);
+  border: 2px solid #0a0a1a;
+  /* Silver trim line */
+  outline: 1px solid #1e1e2e;
+  outline-offset: 2px;
+}
+
+/* 00s screen — slight curve, medium vignette */
+body.era-00s #tv-screen {
+  border-radius: 8px;
+  transform: perspective(500px) rotateX(0.8deg);
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.75),
+    0 0 20px var(--crt-glow),
+    0 0 40px rgba(57,255,20,0.07),
+    inset 0 0 0 1px rgba(57,255,20,0.07);
+}
+
+/* 00s controls — smaller, cleaner */
+body.era-00s .tv-knob {
+  width: 12px;
+  height: 12px;
+}
+
+body.era-00s #channel-info-bar {
+  max-width: 800px;
+  background: #080810;
+  border-color: #12121e;
+}
+
+
+/* ============================================================
+   ╔═══════════════════════════════════════╗
+   ║  LATE 00s — WIDESCREEN FLAT PANEL   ║
+   ╚═══════════════════════════════════════╝
+   Inspiration: Early LG/Samsung LCD TVs 2006-2012
+   - 16:9 widescreen format
+   - Black gloss piano-finish housing
+   - Very thin bezel
+   - No visible knobs — just slim buttons on edge
+   - Thin pedestal stand
+   - Screen almost fills the entire face
+   - No curvature (LCD flat)
+============================================================ */
+
+body.era-10s #tv-body {
+  max-width: 920px;
+  aspect-ratio: 16 / 10.5;            /* Widescreen! */
+  background: linear-gradient(180deg,
+    #0e0e12 0%,
+    #080810 40%,
+    #06060e 100%
+  );
+  border-radius: 10px 10px 14px 14px;
+  padding: 14px 18px 50px;            /* Thin bezel all around */
+  box-shadow:
+    0 16px 50px rgba(0,0,0,0.95),
+    0 2px 0 #04040a,
+    /* gloss highlight on top edge */
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    /* deep shadow inside */
+    inset 0 0 60px rgba(0,0,0,0.5);
+  border: 1px solid #0a0a14;
+}
+
+/* Thin gloss strip at very top */
+body.era-10s #tv-body::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 10px; right: 10px;
+  height: 3px;
+  background: linear-gradient(90deg,
+    transparent,
+    rgba(255,255,255,0.06) 30%,
+    rgba(255,255,255,0.12) 50%,
+    rgba(255,255,255,0.06) 70%,
+    transparent
+  );
+  border-radius: 10px 10px 0 0;
+}
+
+/* Side button row (right edge) */
+body.era-10s #tv-body::after {
+  content: '';
+  position: absolute;
+  top: 30%;
+  right: 4px;
+  width: 4px;
+  height: 60px;
+  background: repeating-linear-gradient(
+    0deg,
+    #1a1a28 0px, #1a1a28 8px,
+    #08080e 8px, #08080e 10px
+  );
+}
+
+/* Late 00s bezel — very thin! */
+body.era-10s #tv-bezel {
+  background: #060610;
+  border-radius: 4px 4px 6px 6px;
+  padding: 6px;
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,0.8),
+    inset 0 1px 2px rgba(255,255,255,0.03);
+  border: 1px solid #080818;
+}
+
+/* Late 00s screen — FLAT! LCD-style */
+body.era-10s #tv-screen {
+  border-radius: 3px;
+  transform: none;                     /* No CRT curvature! */
+  box-shadow:
+    inset 0 0 20px rgba(0,0,0,0.6),
+    0 0 15px var(--crt-glow),
+    0 0 30px rgba(57,255,20,0.05),
+    inset 0 0 0 1px rgba(57,255,20,0.05);
+}
+
+/* LCD scanlines are much finer */
+body.era-10s #tv-screen.crt-scanlines::after {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0,0,0,0.12) 0px,
+    rgba(0,0,0,0.12) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Late 00s: barely any flicker (LCD doesn't flicker) */
+body.era-10s #tv-screen.crt-flicker {
+  animation: none;
+}
+
+/* Late 00s controls — just a slim power indicator */
+body.era-10s .tv-knob {
+  width: 8px;
+  height: 8px;
+}
+
+body.era-10s #tv-controls-row {
+  gap: 6px;
+  bottom: 12px;
+}
+
+/* Pedestal stand for widescreen TV */
+body.era-10s #tv-body .tv-stand {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 15%;
+  height: 20px;
+  background: linear-gradient(180deg, #0a0a14, #060610);
+  clip-path: trapezoid(60%, 100%, 0, 0);
+}
+
+/* No antenna for LCD */
+body.era-10s #antenna {
+  display: none;
+}
+
+body.era-10s #channel-info-bar {
+  max-width: 920px;
+  background: #060610;
+  border-color: #0c0c1a;
+}
+
+/* Late 00s: override phosphor green with slight blue-white tint */
+body.era-10s #channel-name {
+  color: #88aaff;
+  text-shadow: 0 0 6px rgba(136,170,255,0.3);
+}
+
+body.era-10s #top-logo {
+  color: #88aaff;
+  text-shadow: 0 0 6px rgba(136,170,255,0.3);
+}
+
+
+/* ============================================================
+   ╔══════════════════════════════════╗
+   ║  80s ERA — EARLY WOOD-CABINET TV ║
+   ╚══════════════════════════════════╝
+   Inspiration: early 80s console/tabletop wood-cabinet CRTs
+   - Very round-cornered, rounded-tube screen
+   - Heavy wood-veneer cabinet, brass-toned trim
+   - Big physical dial knobs (no LED display yet)
+   - Warm amber/orange tint throughout
+============================================================ */
+
+body.era-50s #tv-body,
+body.era-60s #tv-body,
+body.era-70s #tv-body,
+body.era-80s #tv-body {
+  max-width: 720px;
+  aspect-ratio: 4 / 4;
+  background: linear-gradient(90deg,
+    #3d2a12 0%, #3d2a12 10%,
+    #24180c 10%, #1c140a 90%,
+    #3d2a12 90%, #3d2a12 100%
+  );
+  border-radius: 30px 30px 34px 34px;
+  padding: 34px 46px 60px;
+  box-shadow:
+    0 22px 60px rgba(0,0,0,0.9),
+    0 6px 0 #140d06,
+    inset 0 2px 0 rgba(255,200,120,0.05),
+    inset 0 0 90px rgba(0,0,0,0.6);
+  border: 2px solid #0e0906;
+}
+
+body.era-50s #tv-bezel,
+body.era-60s #tv-bezel,
+body.era-70s #tv-bezel,
+body.era-80s #tv-bezel {
+  background: linear-gradient(160deg, #241a10 0%, #150f08 100%);
+  border-radius: 20px 20px 24px 24px;
+  padding: 22px;
+  box-shadow:
+    inset 0 0 40px rgba(0,0,0,0.9),
+    inset 0 3px 6px rgba(255,200,120,0.04);
+  border: 3px solid #0e0906;
+}
+
+body.era-50s #tv-screen,
+body.era-60s #tv-screen,
+body.era-70s #tv-screen,
+body.era-80s #tv-screen {
+  border-radius: 50% / 20%;
+  transform: perspective(380px) rotateX(2deg);
+  box-shadow:
+    inset 0 0 70px rgba(0,0,0,0.9),
+    0 0 30px var(--crt-glow),
+    0 0 60px rgba(255,120,40,0.08);
+}
+
+body.era-50s .tv-knob,
+body.era-60s .tv-knob,
+body.era-70s .tv-knob,
+body.era-80s .tv-knob {
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(circle at 35% 30%, #4a3826, #1a1208);
+  border: 2px solid #100a04;
+}
+
+body.era-50s #channel-info-bar,
+body.era-60s #channel-info-bar,
+body.era-70s #channel-info-bar,
+body.era-80s #channel-info-bar {
+  max-width: 720px;
+  background: #140d08;
+  border-color: #24180c;
+}
+
+body.era-50s #antenna,
+body.era-60s #antenna,
+body.era-70s #antenna,
+body.era-80s #antenna {
+  height: 46px;
+  top: -46px;
+  background: linear-gradient(to top, #3d2a12, #4a3826);
+}
+
+/* ============================================================
+   TRANSITION ANIMATION — When switching eras mid-session
+============================================================ */
+
+@keyframes tv-morph {
+  0%   { opacity: 1; transform: scale(1); }
+  40%  { opacity: 0; transform: scale(0.96); }
+  60%  { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+#tv-body.era-morphing {
+  animation: tv-morph 0.5s ease-in-out;
+}
+
+/* ============================================================
+   ERA LABELS ON TOP BAR — Era-specific color
+============================================================ */
+
+body.era-90s #top-era-badge {
+  color: #cc8833;  /* Warm amber */
+  border-color: #442200;
+}
+
+body.era-00s #top-era-badge {
+  color: var(--phosphor-green);
+  border-color: var(--phosphor-dim);
+}
+
+body.era-10s #top-era-badge {
+  color: #88aaff;
+  border-color: #334488;
+}
+
+#top-era-badge {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: 0.3rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid;
+  margin-top: 3px;
+}
+
+/* ============================================================
+   IDLE SCREEN — era-aware
+============================================================ */
+
+body.era-90s .idle-logo {
+  font-size: clamp(0.45rem, 1.8vw, 0.85rem);
+}
+
+body.era-10s .idle-channel-num {
+  color: rgba(136,170,255,0.06);
+}
+
+/* ============================================================
+   ╔══════════════════════════════════╗
+   ║  REMOTE CONTROL — ERA VARIANTS   ║
+   ╚══════════════════════════════════╝
+   90s     — chunky beige/brown universal remote, huge buttons
+   00s   — dark silver, more buttons, tighter grid
+   10s — slim black minimalist, few buttons, blue accent
+============================================================ */
+
+/* ---- 90s: chunky beige "universal remote" ---- */
+body.era-90s #remote {
+  width: clamp(150px, 15vw, 200px);
+  background: linear-gradient(175deg, #3a2f22 0%, #2a2015 60%, #221a10 100%);
+  border-radius: 18px 18px 30px 30px;
+  border-color: #1a140c;
+}
+
+body.era-90s #remote-brand {
+  color: #6a5a3a;
+}
+
+body.era-90s .remote-section-label {
+  color: #4a3f2a;
+}
+
+body.era-90s .r-btn-rect,
+body.era-90s .r-btn-action {
+  background: linear-gradient(160deg, #4a3d2a 0%, #362c1e 100%);
+  border-color: #241c10;
+  color: #cbb98a;
+}
+
+body.era-90s .r-btn-num {
+  background: radial-gradient(circle at 35% 30%, #443826, #2c2416);
+  border-color: #241c10;
+  color: #cbb98a;
+  height: 32px;
+  font-size: 1rem;
+}
+
+body.era-90s .r-btn-round {
+  width: 38px;
+  height: 38px;
+  background: radial-gradient(circle at 35% 30%, #4a3d2a, #241c10);
+}
+
+body.era-90s .dial-wrap {
+  background: #1c1610;
+  border-color: #241c10;
+}
+
+/* ---- 00s: dark silver, denser layout ---- */
+body.era-00s #remote {
+  width: clamp(128px, 13vw, 172px);
+  background: linear-gradient(175deg, #1c1c26 0%, #14141e 60%, #101018 100%);
+  border-radius: 10px 10px 20px 20px;
+}
+
+body.era-00s .r-btn-rect,
+body.era-00s .r-btn-action {
+  padding: 5px 4px;
+}
+
+body.era-00s .r-btn-num {
+  height: 24px;
+}
+
+/* ---- Late 00s: slim black, blue accent, minimal ---- */
+body.era-10s #remote {
+  width: clamp(110px, 11vw, 150px);
+  background: linear-gradient(175deg, #0c0c12 0%, #08080e 100%);
+  border-radius: 6px 6px 16px 16px;
+  padding: 10px 8px 16px;
+}
+
+body.era-10s .r-btn-rect:hover,
+body.era-10s .r-btn-num:hover,
+body.era-10s .r-btn-round:hover {
+  color: #88aaff;
+  border-color: #334488;
+  box-shadow: 0 2px 0 #060612, 0 0 6px rgba(136,170,255,0.3);
+}
+
+body.era-10s .dial-opt.active {
+  color: #88aaff;
+  background: rgba(136,170,255,0.08);
+  border-color: #334488;
+  text-shadow: 0 0 4px rgba(136,170,255,0.3);
+}
+
+body.era-10s .r-btn-num {
+  height: 22px;
+}

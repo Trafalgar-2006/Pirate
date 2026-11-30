@@ -1,0 +1,398 @@
+/* ============================================================
+   REWINDTV — BOOT SEQUENCE STYLES
+   index.html — The very first thing the user sees
+   ============================================================ */
+
+/* ---- Full black stage ---- */
+#boot-stage {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  z-index: 999;
+  overflow: hidden;
+}
+
+/* ---- Power-on white flash ---- */
+#power-flash {
+  position: fixed;
+  inset: 0;
+  background: var(--white-flash);
+  opacity: 0;
+  z-index: 1000;
+  pointer-events: none;
+  transition: opacity 0.05s;
+}
+
+/* ---- Static canvas takes full screen during boot ---- */
+#boot-static {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---- VHS Tracking bars ---- */
+.tracking-bar {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(255,255,255,0.06) 20%,
+    rgba(255,255,255,0.15) 50%,
+    rgba(255,255,255,0.06) 80%,
+    transparent 100%
+  );
+  z-index: 999;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+@keyframes tracking-sweep {
+  0%   { top: -10px; opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 1; }
+  100% { top: 110vh; opacity: 0; }
+}
+
+.tracking-bar.sweep {
+  animation: tracking-sweep 1.2s linear forwards;
+}
+
+/* ============================================================
+   LOGO
+   ============================================================ */
+
+#boot-logo {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  position: relative;
+  z-index: 1000;
+}
+
+#boot-logo.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#logo-main {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.4rem, 4vw, 2.8rem);
+  color: var(--phosphor-green);
+  text-shadow:
+    0 0 6px var(--phosphor-green),
+    0 0 18px var(--crt-glow-strong),
+    0 0 40px var(--crt-glow),
+    0 0 80px rgba(57, 255, 20, 0.1);
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  animation: crt-flicker var(--flicker-speed) infinite ease-in-out;
+}
+
+#logo-sub {
+  font-family: var(--font-crt);
+  font-size: clamp(0.9rem, 2vw, 1.3rem);
+  color: var(--phosphor-dim);
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  margin-top: 6px;
+  text-shadow: 0 0 4px var(--phosphor-dim);
+}
+
+#logo-tagline {
+  font-family: var(--font-crt);
+  font-size: clamp(0.75rem, 1.5vw, 1rem);
+  color: var(--amber-dim);
+  letter-spacing: 0.2em;
+  margin-top: 12px;
+  text-shadow: 0 0 3px var(--amber-dim);
+  text-transform: uppercase;
+}
+
+/* ---- Loading text ---- */
+#boot-loading {
+  font-family: var(--font-mono);
+  font-size: clamp(0.8rem, 1.8vw, 1.05rem);
+  color: var(--phosphor-dim);
+  letter-spacing: 0.15em;
+  margin-top: 28px;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+#boot-loading.visible {
+  opacity: 1;
+}
+
+/* ---- Progress bar (old VCR progress style) ---- */
+#boot-progress-wrap {
+  width: clamp(200px, 30vw, 380px);
+  height: 3px;
+  background: #111;
+  margin-top: 14px;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.5s;
+  border: 1px solid #1a1a1a;
+}
+
+#boot-progress-wrap.visible {
+  opacity: 1;
+}
+
+#boot-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--phosphor-green);
+  box-shadow: 0 0 6px var(--phosphor-green);
+  transition: width 0.15s linear;
+}
+
+/* ============================================================
+   ERA SELECTOR
+   ============================================================ */
+
+#era-selector {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  z-index: 1001;
+}
+
+#era-selector.visible {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.era-card {
+  background: rgba(5, 5, 10, 0.97);
+  border: 1px solid var(--phosphor-dim);
+  box-shadow:
+    0 0 20px var(--crt-glow),
+    inset 0 0 40px rgba(0,0,0,0.8);
+  padding: clamp(24px, 4vw, 48px) clamp(28px, 5vw, 60px);
+  text-align: center;
+  max-width: 520px;
+  width: 92vw;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Scanlines on the era card */
+.era-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0,0,0,0.12) 2px,
+    rgba(0,0,0,0.12) 4px
+  );
+  pointer-events: none;
+}
+
+.era-card-title {
+  font-family: var(--font-crt);
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  color: var(--phosphor-green);
+  text-shadow: 0 0 8px var(--crt-glow-strong);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.era-card-sub {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--phosphor-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+}
+
+/* --- Era Options --- */
+.era-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.era-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border: 1px solid #1a1a28;
+  background: rgba(255,255,255,0.02);
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background 0.2s,
+    box-shadow 0.2s;
+  position: relative;
+  text-align: left;
+}
+
+.era-option:hover {
+  border-color: var(--phosphor-dim);
+  background: rgba(57, 255, 20, 0.04);
+}
+
+.era-option.selected {
+  border-color: var(--phosphor-green);
+  background: rgba(57, 255, 20, 0.06);
+  box-shadow: 0 0 10px var(--crt-glow);
+}
+
+.era-option input[type="radio"] {
+  display: none;
+}
+
+/* Custom radio dot */
+.era-radio {
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--phosphor-dim);
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.2s;
+}
+
+.era-option.selected .era-radio {
+  border-color: var(--phosphor-green);
+  box-shadow: 0 0 6px var(--crt-glow-strong);
+}
+
+.era-option.selected .era-radio::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--phosphor-green);
+  border-radius: 50%;
+  box-shadow: 0 0 4px var(--phosphor-green);
+}
+
+.era-emoji {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.era-text {
+  flex: 1;
+}
+
+.era-label {
+  font-family: var(--font-crt);
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  color: var(--phosphor-green);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  display: block;
+  text-shadow: 0 0 4px var(--crt-glow);
+}
+
+.era-years {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--phosphor-dim);
+  letter-spacing: 0.1em;
+  display: block;
+  margin-top: 2px;
+}
+
+/* --- Tune In Button --- */
+#tune-in-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 20px;
+  background: transparent;
+  border: 1px solid var(--phosphor-green);
+  color: var(--phosphor-green);
+  font-family: var(--font-pixel);
+  font-size: clamp(0.55rem, 1.5vw, 0.8rem);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  cursor: pointer;
+  text-shadow: 0 0 6px var(--crt-glow-strong);
+  box-shadow: 0 0 10px var(--crt-glow), inset 0 0 10px rgba(57,255,20,0.05);
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+#tune-in-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(57,255,20,0.08),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+#tune-in-btn:hover::before {
+  left: 100%;
+}
+
+#tune-in-btn:hover {
+  background: rgba(57, 255, 20, 0.08);
+  box-shadow: 0 0 20px var(--crt-glow-strong), inset 0 0 20px rgba(57,255,20,0.08);
+  transform: none;
+}
+
+#tune-in-btn:active {
+  transform: scale(0.99);
+}
+
+/* ---- Corner decorations ---- */
+.era-card .corner {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--phosphor-dim);
+  border-style: solid;
+  opacity: 0.5;
+}
+.era-card .corner.tl { top: 8px; left: 8px;  border-width: 1px 0 0 1px; }
+.era-card .corner.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+.era-card .corner.bl { bottom: 8px; left: 8px;  border-width: 0 0 1px 1px; }
+.era-card .corner.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+/* ---- Boot bottom status line ---- */
+#boot-status {
+  position: fixed;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #1a2a1a;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  z-index: 1002;
+}

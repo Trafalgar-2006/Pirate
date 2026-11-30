@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RewindTV — Choose Your Remote.">
+  <title>RewindTV — 🎮 Choose Your Remote</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Share+Tech+Mono&family=Special+Elite&family=Courier+Prime&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css?v=3">
+  <link rel="stylesheet" href="css/profiles.css?v=3">
+</head>
+<body>
+
+<div id="profiles-page">
+  <a href="home.html" id="profiles-back" style="
+      align-self:flex-start;
+      font-family:var(--font-pixel);
+      font-size:0.5rem;
+      color:var(--phosphor-dim);
+      text-decoration:none;
+      border:1px solid #1a1a2a;
+      padding:8px 14px;
+      letter-spacing:0.1em;
+      text-transform:uppercase;
+    ">◀ BACK TO TV</a>
+  <div id="profiles-title">Choose Your Remote</div>
+  <div id="profiles-grid"></div>
+
+  <div id="create-form">
+    <input type="text" id="new-profile-name" placeholder="Your name" maxlength="20">
+    <div class="color-swatches" id="color-swatches"></div>
+    <button id="create-confirm">Create Profile</button>
+    <button id="create-cancel">Cancel</button>
+  </div>
+</div>
+
+<script src="js/profiles.js?v=3"></script>
+<script>
+(function () {
+  const grid = document.getElementById('profiles-grid');
+  const form = document.getElementById('create-form');
+  const nameInput = document.getElementById('new-profile-name');
+  const swatchesEl = document.getElementById('color-swatches');
+  const confirmBtn = document.getElementById('create-confirm');
+  const cancelBtn = document.getElementById('create-cancel');
+  let selectedColor = REMOTE_COLORS[0].id;
+
+  function render() {
+    grid.innerHTML = '';
+    const profiles = Profiles.getAll();
+
+    profiles.forEach(p => {
+      const card = document.createElement('div');
+      card.className = 'profile-card';
+      const hex = Profiles.colorHex(p.colorId);
+      card.style.setProperty('--profile-color', hex);
+      card.style.setProperty('--profile-color-glow', hex + '55');
+      card.innerHTML = `
+        <div class="profile-remote-icon"></div>
+        <div class="profile-name">${p.name}</div>
+        <div class="profile-delete" data-id="${p.id}">Remove</div>
+      `;
+      card.addEventListener('click', (e) => {
+        if (e.target.classList.contains('profile-delete')) return;
+        Profiles.setActive(p.id);
+        window.location.href = 'home.html';
+      });
+      card.querySelector('.profile-delete').addEventListener('click', (e) => {
+        e.stopPropagation();
+        Profiles.remove(p.id);
+        render();
+      });
+      grid.appendChild(card);
+    });
+
+    if (profiles.length < 4) {
+      const addCard = document.createElement('div');
+      addCard.className = 'profile-card add-new';
+      addCard.innerHTML = `<div class="profile-plus">+</div><div class="profile-name">New Remote</div>`;
+      addCard.addEventListener('click', () => {
+        form.classList.add('open');
+        nameInput.focus();
+      });
+      grid.appendChild(addCard);
+    }
+  }
+
+  function renderSwatches() {
+    swatchesEl.innerHTML = REMOTE_COLORS.map(c => `
+      <div class="color-swatch ${c.id === selectedColor ? 'selected' : ''}"
+           style="background:${c.hex}" data-color="${c.id}" title="${c.label}"></div>
+    `).join('');
+    swatchesEl.querySelectorAll('.color-swatch').forEach(el => {
+      el.addEventListener('click', () => {
+        selectedColor = el.dataset.color;
+        renderSwatches();
+      });
+    });
+  }
+
+  confirmBtn.addEventListener('click', () => {
+    const name = nameInput.value.trim();
+    if (!name) { nameInput.focus(); return; }
+    Profiles.create(name, selectedColor);
+    form.classList.remove('open');
+    nameInput.value = '';
+    render();
+  });
+
+  cancelBtn.addEventListener('click', () => {
+    form.classList.remove('open');
+    nameInput.value = '';
+  });
+
+  renderSwatches();
+  render();
+})();
+</script>
+</body>
+</html>

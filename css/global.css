@@ -1,0 +1,424 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Share+Tech+Mono&family=Special+Elite&family=Courier+Prime&display=swap');
+
+/* ============================================================
+   REWINDTV — GLOBAL DESIGN SYSTEM
+   "Where Childhood Never Ended"
+   ============================================================ */
+
+:root {
+  /* --- Core CRT Colors --- */
+  --bg-void:         #050505;
+  --bg-dark:         #0a0a0f;
+  --screen-bg:       #0d1117;
+  --phosphor-green:  #39ff14;
+  --phosphor-dim:    #1a7a06;
+  --amber:           #ffb300;
+  --amber-dim:       #7a5500;
+  --crt-glow:        rgba(57, 255, 20, 0.12);
+  --crt-glow-strong: rgba(57, 255, 20, 0.35);
+  --red-signal:      #ff2244;
+  --blue-signal:     #2244ff;
+  --white-flash:     #e8e8d0;
+
+  /* --- Remote / Hardware Colors --- */
+  --remote-body:     #111118;
+  --remote-face:     #1a1a28;
+  --remote-button:   #16213e;
+  --remote-btn-lit:  #1e3060;
+  --remote-text:     #8899bb;
+  --remote-border:   #0a0a18;
+  --plastic-shine:   rgba(255,255,255,0.04);
+
+  /* --- Era Tints (applied as CSS var overrides) --- */
+  --era-tint:        rgba(57, 255, 20, 0.06);   /* default: green */
+  --era-hue:         120;
+
+  /* --- Typography --- */
+  --font-crt:        'VT323', 'Courier New', monospace;
+  --font-pixel:      'Press Start 2P', monospace;
+  --font-mono:       'Share Tech Mono', monospace;
+  --font-label:      'Special Elite', cursive;
+  --font-guide:      'Courier Prime', 'Courier New', monospace;
+
+  /* --- Sizing --- */
+  --scanline-size:   4px;
+  --vignette-size:   40%;
+  --flicker-speed:   8s;
+
+  /* --- Z-index layers --- */
+  --z-bg:            0;
+  --z-tv:            10;
+  --z-player:        20;
+  --z-scanlines:     30;
+  --z-vignette:      35;
+  --z-controls:      40;
+  --z-remote:        50;
+  --z-overlay:       60;
+  --z-static:        70;
+  --z-modal:         80;
+  --z-toast:         90;
+  --z-cursor:        100;
+}
+
+/* --- Era overrides --- */
+/* 50s–70s: black-and-white / early-colour sets — warm sepia phosphor */
+body.era-50s {
+  --era-tint:  rgba(220, 200, 170, 0.06);
+  --era-hue:   40;
+  --phosphor-green: #d8c8a8;
+  --phosphor-dim:   #6a5c44;
+  --crt-glow:  rgba(220, 200, 170, 0.10);
+  --crt-glow-strong: rgba(220, 200, 170, 0.30);
+}
+body.era-60s {
+  --era-tint:  rgba(230, 180, 120, 0.06);
+  --era-hue:   35;
+  --phosphor-green: #e0b878;
+  --phosphor-dim:   #7a5a30;
+  --crt-glow:  rgba(230, 180, 120, 0.11);
+  --crt-glow-strong: rgba(230, 180, 120, 0.32);
+}
+body.era-70s {
+  --era-tint:  rgba(240, 150, 70, 0.06);
+  --era-hue:   28;
+  --phosphor-green: #f0a050;
+  --phosphor-dim:   #7a4a20;
+  --crt-glow:  rgba(240, 150, 70, 0.11);
+  --crt-glow-strong: rgba(240, 150, 70, 0.33);
+}
+body.era-80s {
+  --era-tint:  rgba(255, 120, 40, 0.07);
+  --era-hue:   25;
+  --phosphor-green: #ff8844;
+  --phosphor-dim:   #7a3d1a;
+  --crt-glow:  rgba(255, 120, 40, 0.12);
+  --crt-glow-strong: rgba(255, 120, 40, 0.35);
+}
+body.era-90s {
+  --era-tint:  rgba(255, 179, 0, 0.07);
+  --era-hue:   40;
+  --phosphor-green: #ffb300;
+  --phosphor-dim:   #7a5500;
+  --crt-glow:  rgba(255, 179, 0, 0.12);
+  --crt-glow-strong: rgba(255, 179, 0, 0.35);
+}
+body.era-00s {
+  --era-tint:  rgba(34, 120, 255, 0.06);
+  --era-hue:   210;
+  --phosphor-green: #00aaff;
+  --phosphor-dim:   #004477;
+  --crt-glow:  rgba(0, 170, 255, 0.12);
+  --crt-glow-strong: rgba(0, 170, 255, 0.35);
+}
+body.era-10s {
+  --era-tint:  rgba(136, 170, 255, 0.06);
+  --era-hue:   225;
+  --phosphor-green: #88aaff;
+  --phosphor-dim:   #334488;
+  --crt-glow:  rgba(136, 170, 255, 0.12);
+  --crt-glow-strong: rgba(136, 170, 255, 0.35);
+}
+
+/* ============================================================
+   RESET & BASE
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-void);
+  color: var(--phosphor-green);
+  font-family: var(--font-crt);
+  font-size: 1.1rem;
+  min-height: 100vh;
+  overflow-x: hidden;
+  cursor: default;
+  user-select: none;
+  -webkit-font-smoothing: none;
+  image-rendering: pixelated;
+}
+
+/* Subtle era-tinted room glow */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--era-tint);
+  pointer-events: none;
+  z-index: var(--z-bg);
+}
+
+/* ============================================================
+   CRT SCANLINES — applies to any .crt-screen element
+   ============================================================ */
+
+.crt-scanlines {
+  position: relative;
+}
+
+.crt-scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.18) 2px,
+    rgba(0, 0, 0, 0.18) var(--scanline-size)
+  );
+  pointer-events: none;
+  z-index: var(--z-scanlines);
+  border-radius: inherit;
+}
+
+/* ============================================================
+   CRT VIGNETTE
+   ============================================================ */
+
+.crt-vignette::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    transparent var(--vignette-size),
+    rgba(0, 0, 0, 0.75) 100%
+  );
+  pointer-events: none;
+  z-index: var(--z-vignette);
+  border-radius: inherit;
+}
+
+/* ============================================================
+   PHOSPHOR GLOW TEXT
+   ============================================================ */
+
+.phosphor {
+  color: var(--phosphor-green);
+  text-shadow:
+    0 0 4px var(--phosphor-green),
+    0 0 10px var(--crt-glow-strong),
+    0 0 20px var(--crt-glow);
+}
+
+.phosphor-dim {
+  color: var(--phosphor-dim);
+  text-shadow:
+    0 0 2px var(--phosphor-dim);
+}
+
+.amber-glow {
+  color: var(--amber);
+  text-shadow:
+    0 0 4px var(--amber),
+    0 0 12px rgba(255, 179, 0, 0.4);
+}
+
+/* ============================================================
+   CRT FLICKER ANIMATION
+   ============================================================ */
+
+@keyframes crt-flicker {
+  0%   { opacity: 1.00; }
+  10%  { opacity: 0.98; }
+  20%  { opacity: 1.00; }
+  30%  { opacity: 0.97; }
+  40%  { opacity: 1.00; }
+  50%  { opacity: 0.99; }
+  60%  { opacity: 0.98; }
+  70%  { opacity: 1.00; }
+  80%  { opacity: 0.97; }
+  90%  { opacity: 1.00; }
+  100% { opacity: 0.99; }
+}
+
+.crt-flicker {
+  animation: crt-flicker var(--flicker-speed) infinite ease-in-out;
+}
+
+/* ============================================================
+   BLINKING CURSOR
+   ============================================================ */
+
+@keyframes blink {
+  0%, 49%  { opacity: 1; }
+  50%, 100%{ opacity: 0; }
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+.cursor::after {
+  content: '█';
+  animation: blink 1s step-end infinite;
+  color: var(--phosphor-green);
+}
+
+/* ============================================================
+   STATIC NOISE CANVAS (overlay)
+   ============================================================ */
+
+#static-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: var(--z-static);
+  mix-blend-mode: screen;
+  transition: opacity 0.1s;
+}
+
+#static-canvas.active {
+  opacity: 0.85;
+}
+
+#static-canvas.subtle {
+  opacity: 0.04;
+}
+
+/* ============================================================
+   TV CHANNEL TRANSITION OVERLAY
+   ============================================================ */
+
+#channel-transition {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  z-index: var(--z-overlay);
+  transition: opacity 0.08s;
+}
+
+#channel-transition.active {
+  opacity: 1;
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--phosphor-dim);
+  border-radius: 0;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--phosphor-green);
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+.font-crt    { font-family: var(--font-crt); }
+.font-pixel  { font-family: var(--font-pixel); }
+.font-mono   { font-family: var(--font-mono); }
+.font-label  { font-family: var(--font-label); }
+.font-guide  { font-family: var(--font-guide); }
+
+.text-green  { color: var(--phosphor-green); }
+.text-amber  { color: var(--amber); }
+.text-dim    { color: var(--phosphor-dim); }
+.text-red    { color: var(--red-signal); }
+
+.hidden   { display: none !important; }
+.invisible{ opacity: 0; pointer-events: none; }
+.visible  { opacity: 1; }
+
+/* Letter-spacing for terminal feel */
+.ls-wide  { letter-spacing: 0.15em; }
+.ls-wider { letter-spacing: 0.3em; }
+
+/* Uppercase everywhere for that CRT feel */
+.all-caps { text-transform: uppercase; }
+
+/* ============================================================
+   NOISE TEXTURE (static grain overlay on backgrounds)
+   ============================================================ */
+
+.noise-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  pointer-events: none;
+  opacity: 0.06;
+  z-index: 1;
+}
+
+/* ============================================================
+   HORIZONTAL INTERFERENCE LINE
+   ============================================================ */
+
+@keyframes interference {
+  0%   { transform: translateY(-100%); opacity: 0; }
+  10%  { opacity: 0.7; }
+  90%  { opacity: 0.7; }
+  100% { transform: translateY(110vh); opacity: 0; }
+}
+
+.interference-line {
+  position: fixed;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255,255,255,0.15),
+    rgba(var(--phosphor-green), 0.4),
+    rgba(255,255,255,0.15),
+    transparent
+  );
+  pointer-events: none;
+  z-index: calc(var(--z-static) + 1);
+  animation: interference 0.6s linear forwards;
+}
+
+/* ============================================================
+   TOAST / NOTIFICATION (old TV style)
+   ============================================================ */
+
+#toast {
+  position: fixed;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(0,0,0,0.9);
+  border: 1px solid var(--phosphor-green);
+  color: var(--phosphor-green);
+  font-family: var(--font-crt);
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  padding: 8px 20px;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: var(--z-toast);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 0 6px var(--phosphor-green);
+  box-shadow: 0 0 10px var(--crt-glow);
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}

@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RewindTV — Browse memories, not titles. The nostalgia streaming platform.">
+  <title>RewindTV — 📺 Now Watching</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Share+Tech+Mono&family=Special+Elite&family=Courier+Prime&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css?v=3">
+  <link rel="stylesheet" href="css/home.css?v=3">
+  <link rel="stylesheet" href="css/tv-eras.css?v=3">
+</head>
+<body>
+
+<!-- Static overlay canvas (full screen channel switch) -->
+<canvas id="static-canvas"></canvas>
+
+<!-- Channel transition black overlay -->
+<div id="channel-transition"></div>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<!-- ============================================================
+     HOME PAGE
+============================================================ -->
+<div id="home-page">
+
+  <!-- ---- TOP BAR ---- -->
+  <header id="top-bar">
+    <div id="top-logo">
+      REWIND<span style="color:var(--phosphor-dim)">◈</span>TV
+      <span id="top-era-badge">90s Kid</span>
+    </div>
+
+    <div id="search-wrap">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Find a Memory..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <span id="search-icon">🔍</span>
+      <div id="search-results"></div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;">
+      <a href="collections.html" id="collections-link" style="
+          background:transparent;
+          border:1px solid #1a1a2a;
+          color:var(--phosphor-dim);
+          font-family:var(--font-pixel);
+          font-size:0.4rem;
+          padding:6px 10px;
+          text-decoration:none;
+          letter-spacing:0.1em;
+          text-transform:uppercase;
+        " title="Childhood Collections">📼 Collections</a>
+      <a href="profile.html" id="profiles-link" style="
+          background:transparent;
+          border:1px solid #1a1a2a;
+          color:var(--phosphor-dim);
+          font-family:var(--font-pixel);
+          font-size:0.4rem;
+          padding:6px 10px;
+          text-decoration:none;
+          letter-spacing:0.1em;
+          text-transform:uppercase;
+        " title="Choose Your Remote">🎮 Remote</a>
+      <button
+        id="sound-toggle"
+        style="
+          background:transparent;
+          border:1px solid #1a1a2a;
+          color:var(--phosphor-dim);
+          font-family:var(--font-pixel);
+          font-size:0.4rem;
+          padding:6px 10px;
+          cursor:pointer;
+          letter-spacing:0.1em;
+          text-transform:uppercase;
+          transition:all 0.2s;
+        "
+        title="Toggle Sound"
+      >🔊 SFX</button>
+    </div>
+  </header>
+
+  <!-- ---- MAIN AREA: TV + REMOTE ---- -->
+  <main id="main-area">
+
+    <!-- ==== CRT TELEVISION ==== -->
+    <div id="tv-wrap">
+
+      <div id="tv-body">
+        <div id="tv-bezel">
+          <div id="tv-screen" class="crt-scanlines crt-vignette crt-flicker">
+
+            <!-- Idle screen (shown when no content loaded) -->
+            <div id="idle-screen">
+              <div class="idle-channel-num" id="idle-ch-num">01</div>
+              <div class="idle-logo phosphor">REWIND<span style="color:var(--phosphor-dim)">◈</span>TV<br><span style="font-size:0.4em;color:var(--phosphor-dim)">SELECT A CHANNEL</span></div>
+            </div>
+
+            <!-- YouTube player mounts here (looping-surf model).
+                 NOT hidden — browsers suppress autoplay on display:none
+                 elements. The idle-screen overlay (higher z-index) covers
+                 it until content is playing. -->
+            <div id="yt-player"></div>
+
+            <!-- Screen static overlay (during channel switch) -->
+            <div id="screen-static-overlay">
+              <canvas id="screen-static-canvas"></canvas>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- TV body bottom controls -->
+        <div id="tv-controls-row">
+          <div class="tv-knob"></div>
+          <div class="tv-knob"></div>
+          <div class="tv-indicator" title="Power On"></div>
+          <div class="tv-knob"></div>
+          <div class="tv-knob"></div>
+        </div>
+
+        <!-- LED channel display (90s) -->
+        <div class="led-display" id="led-display">CH 01</div>
+
+        <!-- Pedestal stand (late 2000s) -->
+        <div class="tv-stand"></div>
+
+        <!-- Stubby feet (90s) -->
+        <div class="tv-feet">
+          <div class="tv-foot"></div>
+          <div class="tv-foot"></div>
+        </div>
+
+        <!-- Antenna (easter egg: click to degrade signal) -->
+        <div id="antenna"
+          title="Click me..."
+          style="
+            position:absolute;
+            top:-28px;
+            right:30%;
+            width:3px;
+            height:28px;
+            background:linear-gradient(to top, #1a1a28, #2a2a3a);
+            cursor:pointer;
+            transform-origin:bottom center;
+            transition:transform 0.3s;
+          "
+        >
+          <div style="
+            position:absolute;
+            top:0;left:-10px;
+            width:24px;height:3px;
+            background:#1a1a28;
+            transform:rotate(-30deg);
+            transform-origin:right center;
+          "></div>
+        </div>
+      </div>
+
+      <!-- Channel info bar below TV -->
+      <div id="channel-info-bar">
+        <div id="channel-info-left">
+          <div id="channel-number-badge">CH 01</div>
+          <div>
+            <div id="channel-name" class="phosphor">Cartoon Network</div>
+            <div id="show-title">Select a channel to begin</div>
+          </div>
+        </div>
+        <div id="channel-info-right">
+          <div id="show-time" class="amber-glow" id="current-time">--:-- --</div>
+          <div id="show-remaining"></div>
+        </div>
+      </div>
+
+      <!-- Channel banner — era-specific "what this channel meant" line -->
+      <div id="channel-banner"></div>
+
+    </div><!-- /tv-wrap -->
+
+    <!-- ==== REMOTE CONTROL ==== -->
+    <aside id="remote" role="complementary" aria-label="Remote Control">
+
+      <div id="remote-brand">REWIND TV</div>
+
+      <!-- Power button -->
+      <button class="r-btn r-btn-round" id="btn-power" title="Power">
+        ⏻
+      </button>
+
+      <div class="remote-divider"></div>
+
+      <!-- Channel Up / Down -->
+      <div class="remote-section-label">CHANNEL</div>
+      <div class="ch-vol-row">
+        <button class="r-btn r-btn-rect" id="btn-ch-up" title="Channel Up">CH ▲</button>
+        <button class="r-btn r-btn-rect" id="btn-ch-dn" title="Channel Down">CH ▼</button>
+      </div>
+
+      <!-- Volume Up / Down -->
+      <div class="remote-section-label">VOLUME</div>
+      <div class="ch-vol-row">
+        <button class="r-btn r-btn-rect" id="btn-vol-up" title="Volume Up">VOL +</button>
+        <button class="r-btn r-btn-rect" id="btn-vol-dn" title="Volume Down">VOL −</button>
+      </div>
+
+      <div class="remote-divider"></div>
+
+      <!-- Number pad (direct channel jump) -->
+      <div class="remote-section-label">CHANNELS</div>
+      <div class="numpad" id="numpad">
+        <button class="r-btn r-btn-num" data-ch="1">1</button>
+        <button class="r-btn r-btn-num" data-ch="2">2</button>
+        <button class="r-btn r-btn-num" data-ch="3">3</button>
+        <button class="r-btn r-btn-num" data-ch="4">4</button>
+        <button class="r-btn r-btn-num" data-ch="5">5</button>
+        <button class="r-btn r-btn-num" data-ch="6">6</button>
+        <button class="r-btn r-btn-num" data-ch="7">7</button>
+        <button class="r-btn r-btn-num" data-ch="8">8</button>
+        <button class="r-btn r-btn-num" data-ch="9">9</button>
+        <button class="r-btn r-btn-num" data-ch="10" style="grid-column:2">0</button>
+      </div>
+
+      <div class="remote-divider"></div>
+
+      <!-- REGION toggle -->
+      <div class="dial-wrap">
+        <div class="dial-title">REGION</div>
+        <div class="dial-options" id="region-dial">
+          <div class="dial-opt active" data-region="india">INDIA</div>
+          <div class="dial-opt" data-region="global">GLOBAL</div>
+        </div>
+      </div>
+
+      <!-- ERA dial (which decade's playlists to surf) -->
+      <div class="dial-wrap">
+        <div class="dial-title">DECADE</div>
+        <div class="dial-options" id="era-dial" style="flex-wrap:wrap;">
+          <div class="dial-opt" data-era="50s">50s</div>
+          <div class="dial-opt" data-era="60s">60s</div>
+          <div class="dial-opt" data-era="70s">70s</div>
+          <div class="dial-opt" data-era="80s">80s</div>
+          <div class="dial-opt" data-era="90s">90s</div>
+          <div class="dial-opt active" data-era="00s">00s</div>
+          <div class="dial-opt" data-era="10s">10s</div>
+        </div>
+        <div class="dial-title" style="margin-top:4px;">NOW: <span id="era-readout">90s</span></div>
+      </div>
+
+      <!-- LANGUAGE dial -->
+      <div class="dial-wrap">
+        <div class="dial-title">LANG</div>
+        <div class="dial-options" id="lang-dial">
+          <div class="dial-opt active" data-lang="all">ALL</div>
+          <div class="dial-opt" data-lang="hindi">HI</div>
+          <div class="dial-opt" data-lang="english">EN</div>
+          <div class="dial-opt" data-lang="telugu">TE</div>
+          <div class="dial-opt" data-lang="tamil">TA</div>
+        </div>
+      </div>
+
+      <div class="remote-divider"></div>
+
+      <!-- Action buttons -->
+      <button class="r-btn r-btn-action" id="btn-next-clip">⏭ NEXT CLIP</button>
+      <button class="r-btn r-btn-action" id="btn-surprise">🎲 SURPRISE</button>
+      <button class="r-btn r-btn-action" id="btn-sleep">😴 SLEEP</button>
+
+    </aside>
+
+  </main>
+
+  <!-- ---- "WHAT'S ON NOW" TICKER ---- -->
+  <div id="ticker-rail">
+    <div id="ticker-track">
+      <!-- Populated by ticker.js -->
+      <span class="ticker-item">📡 <span class="ticker-ch">CH1:</span> Cartoon Network<span class="ticker-dot"> • </span>Tom &amp; Jerry<span class="ticker-dot"> • </span></span>
+      <span class="ticker-item">📡 <span class="ticker-ch">CH2:</span> Disney<span class="ticker-dot"> • </span>Kim Possible<span class="ticker-dot"> • </span></span>
+      <span class="ticker-item">📡 <span class="ticker-ch">CH9:</span> Animax<span class="ticker-dot"> • </span>Naruto Ep.15<span class="ticker-dot"> • </span></span>
+      <span class="ticker-item">📡 <span class="ticker-ch">CH7:</span> Hungama<span class="ticker-dot"> • </span>Shin Chan<span class="ticker-dot"> • </span></span>
+      <!-- Duplicate for seamless scroll -->
+      <span class="ticker-item">📡 <span class="ticker-ch">CH1:</span> Cartoon Network<span class="ticker-dot"> • </span>Tom &amp; Jerry<span class="ticker-dot"> • </span></span>
+      <span class="ticker-item">📡 <span class="ticker-ch">CH2:</span> Disney<span class="ticker-dot"> • </span>Kim Possible<span class="ticker-dot"> • </span></span>
+      <span class="ticker-item">📡 <span class="ticker-ch">CH9:</span> Animax<span class="ticker-dot"> • </span>Naruto Ep.15<span class="ticker-dot"> • </span></span>
+      <span class="ticker-item">📡 <span class="ticker-ch">CH7:</span> Hungama<span class="ticker-dot"> • </span>Shin Chan<span class="ticker-dot"> • </span></span>
+    </div>
+  </div>
+
+</div><!-- /home-page -->
+
+<!-- ============================================================
+     SCREENSAVER
+============================================================ -->
+<div id="screensaver">
+  <div id="screensaver-text" class="phosphor">REWIND<span style="color:var(--phosphor-dim)">◈</span>TV</div>
+  <div id="screensaver-sub">We'll be here when you're ready.</div>
+</div>
+
+<!-- ============================================================
+     SIGN-OFF / TEST CARD
+============================================================ -->
+<div id="sign-off-card">
+  <div id="color-bars">
+    <div class="color-bar" style="background:#c0c0c0;"></div>
+    <div class="color-bar" style="background:#c0c000;"></div>
+    <div class="color-bar" style="background:#00c0c0;"></div>
+    <div class="color-bar" style="background:#00c000;"></div>
+    <div class="color-bar" style="background:#c000c0;"></div>
+    <div class="color-bar" style="background:#c00000;"></div>
+    <div class="color-bar" style="background:#0000c0;"></div>
+    <div class="color-bar" style="background:#000000;"></div>
+  </div>
+  <div id="sign-off-text-wrap">
+    <div id="sign-off-title">THIS STATION IS SIGNING OFF</div>
+    <div id="sign-off-sub">RewindTV • Good Night • See You Tomorrow</div>
+  </div>
+</div>
+
+<!-- Sleep indicator -->
+<div id="sleep-indicator">😴 Sleeping in <span id="sleep-countdown">30:00</span></div>
+
+<!-- Scripts (looping-surf / YouTube model) -->
+<script src="js/config.js?v=3"></script>
+<script src="js/sound.js?v=3"></script>
+<script src="js/static-fx.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/playlists.js?v=3"></script>
+<script src="js/favorites.js?v=3"></script>
+<script src="js/profiles.js?v=3"></script>
+<script src="js/youtube-player.js?v=3"></script>
+<script src="js/ticker.js?v=3"></script>
+<script src="js/tv.js?v=3"></script>
+<script src="js/konami.js?v=3"></script>
+</body>
+</html>

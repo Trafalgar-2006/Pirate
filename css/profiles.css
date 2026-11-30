@@ -1,0 +1,160 @@
+
+/* ============================================================
+   REWINDTV — PROFILE SELECTION ("Choose Your Remote")
+   ============================================================ */
+
+#profiles-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-void);
+  padding: 24px;
+  gap: 32px;
+}
+
+#profiles-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.7rem, 2.2vw, 1.1rem);
+  color: var(--phosphor-green);
+  text-shadow: 0 0 10px var(--crt-glow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+#profiles-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.profile-card {
+  width: 160px;
+  background: linear-gradient(160deg, #14141e 0%, #0c0c14 100%);
+  border: 1px solid #1a1a2a;
+  border-radius: 10px;
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(0,0,0,0.6);
+}
+
+.profile-remote-icon {
+  width: 44px;
+  height: 72px;
+  border-radius: 8px 8px 14px 14px;
+  background: linear-gradient(175deg, #1c1c26, #0e0e16);
+  position: relative;
+  border: 2px solid var(--profile-color, var(--phosphor-dim));
+  box-shadow: 0 0 12px var(--profile-color-glow, var(--crt-glow));
+}
+
+.profile-remote-icon::before {
+  content: '';
+  position: absolute;
+  top: 10px; left: 50%; transform: translateX(-50%);
+  width: 18px; height: 18px; border-radius: 50%;
+  background: var(--profile-color, var(--phosphor-green));
+  opacity: 0.8;
+}
+
+.profile-name {
+  font-family: var(--font-guide);
+  font-size: 0.9rem;
+  color: var(--phosphor-dim);
+}
+
+.profile-card.add-new {
+  border-style: dashed;
+  justify-content: center;
+}
+
+.profile-card.add-new .profile-plus {
+  font-size: 2rem;
+  color: #334;
+}
+
+.profile-delete {
+  font-size: 0.65rem;
+  color: #443;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.profile-delete:hover {
+  color: var(--red-signal);
+}
+
+/* ---- Create-profile form (inline card) ---- */
+#create-form {
+  display: none;
+  flex-direction: column;
+  gap: 14px;
+  width: 260px;
+  background: #0a0a12;
+  border: 1px solid #1a1a2a;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+#create-form.open {
+  display: flex;
+}
+
+#create-form input[type="text"] {
+  background: #060610;
+  border: 1px solid #1a1a2a;
+  color: var(--phosphor-green);
+  font-family: var(--font-mono);
+  padding: 8px 10px;
+  outline: none;
+}
+
+.color-swatches {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.color-swatch {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.color-swatch.selected {
+  border-color: #fff;
+  transform: scale(1.15);
+}
+
+#create-form button {
+  font-family: var(--font-pixel);
+  font-size: 0.4rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 10px;
+  background: linear-gradient(160deg, #1c1c2c, #141422);
+  color: var(--phosphor-dim);
+  border: 1px solid #1a1a2c;
+  cursor: pointer;
+}
+
+#create-form button:hover {
+  color: var(--phosphor-green);
+  border-color: var(--phosphor-dim);
+}

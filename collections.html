@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RewindTV — Childhood Collections. Saved for Saturday.">
+  <title>RewindTV — 📼 Childhood Collections</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Share+Tech+Mono&family=Special+Elite&family=Courier+Prime&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css?v=3">
+  <link rel="stylesheet" href="css/collections.css?v=3">
+</head>
+<body>
+
+<div id="collections-page">
+  <div id="collections-top">
+    <a href="home.html" id="collections-back">◀ BACK TO TV</a>
+    <div id="collections-title">📼 Childhood Collections</div>
+    <div style="width:120px;"></div>
+  </div>
+
+  <div class="shelf-section">
+    <div class="shelf-label">Saved For Saturday</div>
+    <div class="tape-shelf" id="favorites-shelf"></div>
+  </div>
+
+  <div class="shelf-section">
+    <div class="shelf-label">Browse By Memory</div>
+    <div class="tape-shelf" id="collection-shelves"></div>
+  </div>
+</div>
+
+<!-- Collection detail overlay -->
+<div id="collection-detail">
+  <div id="collection-detail-header">
+    <div id="collection-detail-title"></div>
+    <div id="collection-detail-close">✕</div>
+  </div>
+  <div id="collection-detail-body"></div>
+</div>
+
+<script src="js/data.js?v=3"></script>
+<script src="js/favorites.js?v=3"></script>
+<script src="js/collections.js?v=3"></script>
+</body>
+</html>

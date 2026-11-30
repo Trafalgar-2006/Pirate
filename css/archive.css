@@ -1,0 +1,136 @@
+/* ============================================================
+   REWINDTV — ARCHIVE / ON-DEMAND PAGE
+   ============================================================ */
+
+#archive-page {
+  min-height: 100vh;
+  background: var(--bg-void);
+  padding: 24px;
+}
+
+#archive-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+#archive-back {
+  font-family: var(--font-pixel);
+  font-size: 0.5rem;
+  color: var(--phosphor-dim);
+  text-decoration: none;
+  border: 1px solid #1a1a2a;
+  padding: 8px 14px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#archive-back:hover {
+  color: var(--phosphor-green);
+  border-color: var(--phosphor-dim);
+}
+
+#archive-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.6rem, 2vw, 1rem);
+  color: var(--phosphor-green);
+  text-shadow: 0 0 8px var(--crt-glow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+#archive-channel-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.archive-region-label {
+  font-family: var(--font-pixel);
+  font-size: 0.4rem;
+  color: #556;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.archive-region-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.archive-tab {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #334;
+  background: #080810;
+  border: 1px solid #1a1a2a;
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.archive-tab:hover {
+  color: var(--phosphor-dim);
+  border-color: var(--phosphor-dim);
+}
+
+.archive-tab.active {
+  color: var(--phosphor-green);
+  border-color: var(--phosphor-green);
+  background: rgba(57,255,20,0.06);
+  text-shadow: 0 0 4px var(--crt-glow);
+}
+
+.archive-era-group {
+  margin-bottom: 28px;
+}
+
+.archive-era-label {
+  font-family: var(--font-guide);
+  font-size: 1rem;
+  color: var(--phosphor-dim);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px solid #0f0f1e;
+  padding-bottom: 8px;
+  margin-bottom: 10px;
+}
+
+.archive-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #0a0a18;
+  cursor: pointer;
+  font-family: var(--font-guide);
+  color: var(--phosphor-dim);
+  transition: background 0.1s, color 0.1s;
+}
+
+.archive-row:hover {
+  background: rgba(57,255,20,0.04);
+  color: var(--phosphor-green);
+}
+
+.archive-show-title {
+  font-size: 0.95rem;
+}
+
+.archive-show-meta {
+  font-size: 0.75rem;
+  color: #334;
+}
+
+.archive-empty {
+  font-family: var(--font-guide);
+  color: #334;
+  padding: 40px;
+  text-align: center;
+}

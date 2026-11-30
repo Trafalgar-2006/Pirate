@@ -1,0 +1,1106 @@
+/* ============================================================
+   REWINDTV — HOME PAGE STYLES
+   home.html — The main CRT TV interface
+   ============================================================ */
+
+/* ============================================================
+   PAGE LAYOUT
+   ============================================================ */
+
+#home-page {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--bg-void);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ---- Top bar ---- */
+#top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px 8px;
+  border-bottom: 1px solid #0f0f0f;
+  background: rgba(5, 5, 8, 0.95);
+  position: relative;
+  z-index: 50;
+  flex-shrink: 0;
+}
+
+#top-logo {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.45rem, 1.2vw, 0.7rem);
+  color: var(--phosphor-green);
+  letter-spacing: 0.25em;
+  text-shadow: 0 0 6px var(--crt-glow-strong);
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+#top-logo span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  color: var(--phosphor-dim);
+  letter-spacing: 0.4em;
+  font-family: var(--font-pixel);
+}
+
+/* Search bar in top bar */
+#search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+#search-input {
+  background: #080810;
+  border: 1px solid #1a1a2a;
+  color: var(--phosphor-green);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  padding: 7px 36px 7px 14px;
+  width: clamp(180px, 20vw, 280px);
+  letter-spacing: 0.08em;
+  outline: none;
+  text-transform: uppercase;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  caret-color: var(--phosphor-green);
+}
+
+#search-input::placeholder {
+  color: #1e2e1e;
+  letter-spacing: 0.08em;
+}
+
+#search-input:focus {
+  border-color: var(--phosphor-dim);
+  box-shadow: 0 0 8px var(--crt-glow);
+}
+
+#search-icon {
+  position: absolute;
+  right: 10px;
+  color: var(--phosphor-dim);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+/* Search dropdown */
+#search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: #060610;
+  border: 1px solid var(--phosphor-dim);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.9), 0 0 10px var(--crt-glow);
+  z-index: 200;
+  display: none;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+#search-results.open {
+  display: block;
+}
+
+.search-result-item {
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--phosphor-dim);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-bottom: 1px solid #0a0a18;
+  transition: background 0.1s, color 0.1s;
+}
+
+.search-result-item:hover,
+.search-result-item.active {
+  background: rgba(57,255,20,0.06);
+  color: var(--phosphor-green);
+}
+
+.search-result-channel {
+  float: right;
+  font-size: 0.65rem;
+  color: #334;
+}
+
+/* ============================================================
+   MAIN CONTENT AREA
+   ============================================================ */
+
+#main-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 20px 24px 0;
+  overflow: hidden;
+}
+
+/* ============================================================
+   CRT TELEVISION
+   ============================================================ */
+
+#tv-wrap {
+  flex: 1;
+  max-width: 75vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* The outer TV body — dark plastic cabinet */
+#tv-body {
+  width: 100%;
+  max-width: 820px;
+  aspect-ratio: 4/3.2;
+  background: linear-gradient(160deg, #1c1c24 0%, #111118 50%, #0d0d14 100%);
+  border-radius: 16px 16px 20px 20px;
+  padding: 28px 36px 48px;
+  position: relative;
+  box-shadow:
+    /* outer cabinet shadow */
+    0 20px 60px rgba(0,0,0,0.9),
+    0 4px 0 #080810,
+    /* plastic highlight top edge */
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    /* inner cabinet depth */
+    inset 0 0 80px rgba(0,0,0,0.6);
+  border: 1px solid #0f0f18;
+}
+
+/* CRT bezel — the inner frame around the screen */
+#tv-bezel {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #0a0a12 0%, #080810 100%);
+  border-radius: 8px 8px 10px 10px;
+  padding: 14px;
+  position: relative;
+  box-shadow:
+    inset 0 0 30px rgba(0,0,0,0.8),
+    inset 0 2px 4px rgba(255,255,255,0.03);
+}
+
+/* The actual screen area */
+#tv-screen {
+  width: 100%;
+  height: 100%;
+  background: var(--screen-bg);
+  border-radius: 6px;
+  position: relative;
+  overflow: hidden;
+  /* Screen curvature simulation */
+  transform: perspective(600px) rotateX(0.5deg);
+  box-shadow:
+    /* inner glow from content */
+    inset 0 0 30px rgba(0,0,0,0.7),
+    /* phosphor edge glow */
+    0 0 20px var(--crt-glow),
+    0 0 40px rgba(57,255,20,0.06),
+    /* reflection off bezel */
+    inset 0 0 0 1px rgba(57,255,20,0.08);
+}
+
+/* The YouTube player mount inside the screen.
+   overflow:hidden + the scaled iframe below crop out YouTube's title
+   bar, control bar, watermark and "more videos" grid — leaving only
+   the video content filling the CRT (the classic background-embed trick). */
+#yt-player {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #000;
+  border-radius: 6px;
+  z-index: var(--z-player);
+}
+#yt-player iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%) scale(1.42);
+  border: none;
+  /* Playback is driven by the remote — block direct clicks so the video
+     can't be paused and YouTube's hover chrome never appears. */
+  pointer-events: none;
+}
+#yt-player.hidden { display: none; }
+
+/* Idle screen — static/logo when no content */
+#idle-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: calc(var(--z-player) + 1);
+  background: var(--screen-bg);
+}
+
+#idle-screen.hidden {
+  display: none;
+}
+
+.idle-logo {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.5rem, 2vw, 1rem);
+  color: var(--phosphor-dim);
+  letter-spacing: 0.3em;
+  text-shadow: 0 0 8px var(--crt-glow);
+  text-align: center;
+  line-height: 2;
+  animation: crt-flicker 6s infinite;
+}
+
+.idle-channel-num {
+  font-family: var(--font-crt);
+  font-size: clamp(3rem, 12vw, 8rem);
+  color: rgba(57,255,20,0.06);
+  line-height: 1;
+  margin-bottom: 8px;
+  pointer-events: none;
+}
+
+/* ---- TV controls row at bottom of body ---- */
+#tv-controls-row {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tv-knob {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2a2a38, #0d0d18);
+  border: 1px solid #0a0a14;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+}
+
+.tv-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--phosphor-green);
+  box-shadow: 0 0 4px var(--phosphor-green), 0 0 8px var(--crt-glow-strong);
+  animation: blink 2s ease-in-out infinite;
+}
+
+/* ---- Channel info bar below TV ---- */
+#channel-info-bar {
+  width: 100%;
+  max-width: 820px;
+  background: #060610;
+  border: 1px solid #0f0f1e;
+  border-top: none;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+#channel-info-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+#channel-number-badge {
+  font-family: var(--font-pixel);
+  font-size: 0.55rem;
+  color: var(--phosphor-dim);
+  background: #0a0a18;
+  border: 1px solid #1a1a28;
+  padding: 4px 8px;
+  letter-spacing: 0.1em;
+}
+
+#channel-name {
+  font-family: var(--font-crt);
+  font-size: clamp(0.85rem, 2vw, 1.3rem);
+  color: var(--phosphor-green);
+  text-shadow: 0 0 6px var(--crt-glow);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+#show-title {
+  font-family: var(--font-mono);
+  font-size: clamp(0.65rem, 1.4vw, 0.85rem);
+  color: var(--phosphor-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+#channel-info-right {
+  text-align: right;
+}
+
+#show-time {
+  font-family: var(--font-crt);
+  font-size: 1rem;
+  color: var(--amber);
+  text-shadow: 0 0 4px rgba(255,179,0,0.3);
+  letter-spacing: 0.1em;
+}
+
+#show-remaining {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #334;
+  letter-spacing: 0.08em;
+}
+
+/* ---- Channel banner — era-specific line under the info bar ---- */
+#channel-banner {
+  width: 100%;
+  max-width: 820px;
+  padding: 6px 16px;
+  font-family: var(--font-guide);
+  font-size: 0.75rem;
+  font-style: italic;
+  color: var(--phosphor-dim);
+  background: #050508;
+  border: 1px solid #0f0f1e;
+  border-top: none;
+  min-height: 1.2em;
+}
+
+/* ============================================================
+   "WHAT'S ON NOW" TICKER — minimal bottom rail
+   ============================================================ */
+
+#ticker-rail {
+  width: 100%;
+  background: #04040a;
+  border-top: 1px solid #0a0a18;
+  padding: 5px 0;
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+}
+
+#ticker-track {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: ticker-scroll 60s linear infinite;
+  gap: 0;
+}
+
+@keyframes ticker-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.ticker-item {
+  font-family: var(--font-crt);
+  font-size: 0.9rem;
+  color: var(--phosphor-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 24px;
+}
+
+.ticker-item .ticker-ch {
+  color: var(--phosphor-green);
+  text-shadow: 0 0 4px var(--crt-glow);
+}
+
+.ticker-dot {
+  color: #1a2a1a;
+  padding: 0 4px;
+}
+
+/* ============================================================
+   REMOTE CONTROL
+   ============================================================ */
+
+#remote {
+  flex-shrink: 0;
+  width: clamp(130px, 14vw, 180px);
+  background: linear-gradient(175deg, #13131e 0%, #0d0d18 60%, #0a0a14 100%);
+  border-radius: 12px 12px 24px 24px;
+  padding: 14px 10px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  box-shadow:
+    0 12px 40px rgba(0,0,0,0.9),
+    0 2px 0 #060610,
+    inset 0 1px 0 rgba(255,255,255,0.03),
+    inset 0 0 40px rgba(0,0,0,0.5);
+  border: 1px solid #0a0a18;
+  position: relative;
+  align-self: flex-start;
+  margin-top: 20px;
+  max-height: calc(100vh - 120px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+
+#remote::-webkit-scrollbar { display: none; }
+
+/* Remote brand label */
+#remote-brand {
+  font-family: var(--font-pixel);
+  font-size: 0.35rem;
+  color: #1a1a2a;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+/* Remote section label */
+.remote-section-label {
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  color: #222234;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 4px 0 2px;
+}
+
+/* Remote divider */
+.remote-divider {
+  width: 80%;
+  height: 1px;
+  background: #0f0f1e;
+  margin: 2px 0;
+}
+
+/* ---- Remote button base styles ---- */
+.r-btn {
+  font-family: var(--font-pixel);
+  font-size: 0.35rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.08s ease;
+  position: relative;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.r-btn:active {
+  transform: scale(0.93) translateY(1px);
+}
+
+/* Standard rectangular remote button */
+.r-btn-rect {
+  background: linear-gradient(160deg, #1c1c2c 0%, #141422 100%);
+  color: var(--remote-text);
+  border: 1px solid #1a1a2c;
+  padding: 6px 4px;
+  width: 100%;
+  box-shadow:
+    0 2px 0 #080814,
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+.r-btn-rect:hover {
+  background: linear-gradient(160deg, #22223a 0%, #18182e 100%);
+  color: var(--phosphor-green);
+  border-color: var(--phosphor-dim);
+  box-shadow:
+    0 2px 0 #080814,
+    0 0 6px var(--crt-glow),
+    inset 0 1px 0 rgba(255,255,255,0.03);
+}
+
+/* Small round button */
+.r-btn-round {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #1e1e30, #0e0e1c);
+  color: var(--remote-text);
+  border: 1px solid #18182a;
+  box-shadow:
+    0 2px 0 #060612,
+    inset 0 1px 0 rgba(255,255,255,0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.r-btn-round:hover {
+  color: var(--phosphor-green);
+  border-color: var(--phosphor-dim);
+  box-shadow:
+    0 2px 0 #060612,
+    0 0 8px var(--crt-glow),
+    inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+/* Power button — special */
+#btn-power {
+  background: radial-gradient(circle at 35% 30%, #2a1010, #180808);
+  color: #441818;
+  border-color: #200808;
+}
+
+#btn-power:hover {
+  color: var(--red-signal);
+  border-color: #441010;
+  box-shadow:
+    0 2px 0 #060606,
+    0 0 8px rgba(255,34,68,0.3);
+}
+
+/* CH +/- row */
+.ch-vol-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  width: 100%;
+}
+
+/* Number pad */
+.numpad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  width: 100%;
+}
+
+.r-btn-num {
+  background: radial-gradient(circle at 35% 30%, #1a1a2a, #0e0e1c);
+  color: var(--remote-text);
+  border: 1px solid #14142a;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-crt);
+  font-size: 0.9rem;
+  box-shadow: 0 1px 0 #06060e;
+}
+
+.r-btn-num:hover {
+  color: var(--phosphor-green);
+  border-color: var(--phosphor-dim);
+  box-shadow: 0 1px 0 #06060e, 0 0 4px var(--crt-glow);
+}
+
+/* Dial slider (era + lang) */
+.dial-wrap {
+  width: 100%;
+  background: #080814;
+  border: 1px solid #12121e;
+  padding: 6px 6px 4px;
+}
+
+.dial-title {
+  font-family: var(--font-mono);
+  font-size: 0.45rem;
+  color: #1e1e30;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  text-align: center;
+}
+
+.dial-options {
+  display: flex;
+  gap: 2px;
+}
+
+.dial-opt {
+  flex: 1;
+  padding: 4px 2px;
+  text-align: center;
+  font-family: var(--font-pixel);
+  font-size: 0.32rem;
+  color: #222234;
+  cursor: pointer;
+  border: 1px solid transparent;
+  letter-spacing: 0.05em;
+  transition: all 0.15s;
+  text-transform: uppercase;
+}
+
+.dial-opt:hover {
+  color: var(--phosphor-dim);
+  border-color: #1a1a2c;
+}
+
+.dial-opt.active {
+  color: var(--phosphor-green);
+  background: rgba(57,255,20,0.05);
+  border-color: var(--phosphor-dim);
+  text-shadow: 0 0 4px var(--crt-glow);
+}
+
+/* Surprise / action buttons */
+.r-btn-action {
+  background: linear-gradient(160deg, #141428 0%, #0c0c1e 100%);
+  color: var(--amber-dim);
+  border: 1px solid #1a1428;
+  padding: 6px 4px;
+  width: 100%;
+  box-shadow: 0 2px 0 #06060e;
+  font-family: var(--font-pixel);
+  font-size: 0.3rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.r-btn-action:hover {
+  color: var(--amber);
+  border-color: var(--amber-dim);
+  box-shadow: 0 2px 0 #06060e, 0 0 6px rgba(255,179,0,0.2);
+}
+
+/* ============================================================
+   CHANNEL SWITCHING OVERLAY — inside TV screen
+   ============================================================ */
+
+#screen-static-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: calc(var(--z-vignette) + 5);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.06s;
+  background: transparent;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+#screen-static-overlay canvas {
+  width: 100%;
+  height: 100%;
+}
+
+#screen-static-overlay.active {
+  opacity: 1;
+}
+
+/* Horizontal sweep lines during channel switch */
+.screen-sweep-line {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  pointer-events: none;
+  z-index: calc(var(--z-vignette) + 6);
+}
+
+@keyframes screen-sweep {
+  0%   { top: -10px; opacity: 0.8; }
+  100% { top: 110%; opacity: 0; }
+}
+
+.screen-sweep-line.animate {
+  animation: screen-sweep 0.5s linear forwards;
+}
+
+/* ============================================================
+   GUIDE / MARATHON OVERLAY
+   ============================================================ */
+
+#guide-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: var(--z-modal);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#guide-overlay.open {
+  display: flex;
+}
+
+#guide-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid #0f0f1e;
+  flex-shrink: 0;
+}
+
+#guide-title {
+  font-family: var(--font-guide);
+  font-size: clamp(1rem, 2.5vw, 1.5rem);
+  color: var(--phosphor-green);
+  text-shadow: 0 0 8px var(--crt-glow);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+#guide-date {
+  font-family: var(--font-guide);
+  font-size: 0.85rem;
+  color: var(--phosphor-dim);
+  letter-spacing: 0.15em;
+}
+
+.guide-mode-toggle {
+  display: flex;
+  gap: 0;
+  border: 1px solid #1a1a28;
+}
+
+.guide-mode-btn {
+  padding: 6px 14px;
+  font-family: var(--font-pixel);
+  font-size: 0.35rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  background: transparent;
+  color: #334;
+  border: none;
+  transition: all 0.2s;
+}
+
+.guide-mode-btn.active {
+  background: rgba(57,255,20,0.08);
+  color: var(--phosphor-green);
+  text-shadow: 0 0 4px var(--crt-glow);
+}
+
+#guide-close {
+  font-family: var(--font-crt);
+  font-size: 1.2rem;
+  color: var(--phosphor-dim);
+  cursor: pointer;
+  padding: 4px 10px;
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+#guide-close:hover {
+  color: var(--red-signal);
+  border-color: #441010;
+}
+
+#guide-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0;
+  font-family: var(--font-guide);
+}
+
+/* Guide rows — newspaper style */
+.guide-divider {
+  font-size: 0.65rem;
+  color: #1a1a2a;
+  letter-spacing: 0.4em;
+  padding: 8px 24px 4px;
+  text-transform: uppercase;
+  border-top: 1px solid #0a0a18;
+  background: #040408;
+}
+
+.guide-row {
+  display: grid;
+  grid-template-columns: 24px 28px 1fr 1fr auto 30px;
+  gap: 0 16px;
+  align-items: center;
+  padding: 9px 24px;
+  border-bottom: 1px solid #080814;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.guide-row:hover {
+  background: rgba(57,255,20,0.03);
+}
+
+.guide-row.now-playing {
+  background: rgba(57,255,20,0.05);
+  border-left: 2px solid var(--phosphor-green);
+}
+
+.guide-col-playing {
+  font-size: 0.75rem;
+  color: var(--phosphor-green);
+  text-shadow: 0 0 4px var(--crt-glow);
+}
+
+.guide-col-ch {
+  font-family: var(--font-crt);
+  font-size: 0.9rem;
+  color: var(--phosphor-dim);
+  letter-spacing: 0.1em;
+}
+
+.guide-col-channel {
+  font-family: var(--font-guide);
+  font-size: 0.75rem;
+  color: #334;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.guide-col-show {
+  font-family: var(--font-guide);
+  font-size: 0.85rem;
+  color: var(--phosphor-green);
+  letter-spacing: 0.06em;
+}
+
+.guide-col-show small {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--phosphor-dim);
+  margin-top: 1px;
+}
+
+.guide-col-time {
+  font-family: var(--font-guide);
+  font-size: 0.75rem;
+  color: var(--amber-dim);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* Marathon mode guide */
+.marathon-row {
+  display: grid;
+  grid-template-columns: 24px auto 1fr auto;
+  gap: 0 16px;
+  align-items: center;
+  padding: 10px 24px;
+  border-bottom: 1px solid #080814;
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.marathon-row:hover {
+  background: rgba(57,255,20,0.03);
+}
+
+.marathon-row.playing {
+  background: rgba(57,255,20,0.06);
+  border-left: 2px solid var(--phosphor-green);
+}
+
+.marathon-ep-num {
+  font-family: var(--font-crt);
+  font-size: 0.9rem;
+  color: var(--phosphor-dim);
+}
+
+.marathon-ep-title {
+  font-family: var(--font-guide);
+  font-size: 0.85rem;
+  color: var(--phosphor-green);
+}
+
+.marathon-ep-dur {
+  font-family: var(--font-guide);
+  font-size: 0.75rem;
+  color: #334;
+  text-align: right;
+}
+
+/* Up Next countdown bar */
+#up-next-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(5,5,10,0.95);
+  border-top: 1px solid var(--phosphor-dim);
+  padding: 8px 20px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  z-index: calc(var(--z-vignette) + 10);
+}
+
+#up-next-bar.visible {
+  display: flex;
+}
+
+#up-next-text {
+  font-family: var(--font-crt);
+  font-size: 0.9rem;
+  color: var(--phosphor-green);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-shadow: 0 0 4px var(--crt-glow);
+}
+
+#up-next-cancel {
+  font-family: var(--font-pixel);
+  font-size: 0.35rem;
+  color: var(--phosphor-dim);
+  cursor: pointer;
+  padding: 4px 10px;
+  border: 1px solid #1a1a2a;
+  letter-spacing: 0.1em;
+  transition: all 0.2s;
+}
+
+#up-next-cancel:hover {
+  color: var(--red-signal);
+  border-color: #441010;
+}
+
+/* ============================================================
+   SURPRISE ME ANIMATION
+   ============================================================ */
+
+@keyframes surprise-spin {
+  0%   { transform: rotate(0deg) scale(1); }
+  25%  { transform: rotate(-5deg) scale(0.95); }
+  50%  { transform: rotate(5deg) scale(0.95); }
+  75%  { transform: rotate(-3deg) scale(0.97); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+#remote.surprise-active {
+  animation: surprise-spin 0.4s ease-in-out;
+}
+
+/* ============================================================
+   SLEEP TIMER INDICATOR
+   ============================================================ */
+
+#sleep-indicator {
+  position: fixed;
+  top: 50px;
+  right: 16px;
+  font-family: var(--font-crt);
+  font-size: 0.85rem;
+  color: var(--amber-dim);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: var(--z-toast);
+  text-shadow: 0 0 4px rgba(255,179,0,0.2);
+}
+
+#sleep-indicator.active {
+  opacity: 1;
+}
+
+/* ============================================================
+   SCREENSAVER
+   ============================================================ */
+
+#screensaver {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: var(--z-modal);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 16px;
+  cursor: none;
+}
+
+#screensaver.active {
+  display: flex;
+}
+
+#screensaver-text {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.6rem, 2vw, 1rem);
+  color: var(--phosphor-dim);
+  text-shadow: 0 0 10px var(--crt-glow);
+  letter-spacing: 0.3em;
+  text-align: center;
+  animation: crt-flicker 4s infinite;
+}
+
+#screensaver-sub {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: #0a180a;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   SIGN-OFF / TEST CARD
+   ============================================================ */
+
+#sign-off-card {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: calc(var(--z-modal) + 1);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+
+#sign-off-card.active {
+  display: flex;
+}
+
+/* SMPTE color bars */
+#color-bars {
+  width: 100%;
+  flex: 1;
+  display: flex;
+}
+
+.color-bar {
+  flex: 1;
+  height: 100%;
+}
+
+#sign-off-text-wrap {
+  width: 100%;
+  background: #000;
+  padding: 20px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+#sign-off-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(0.5rem, 2vw, 0.9rem);
+  color: #fff;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+#sign-off-sub {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: #444;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}

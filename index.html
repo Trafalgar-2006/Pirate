@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RewindTV — The nostalgia streaming platform. Where childhood never ended. Browse memories, not titles.">
+  <title>RewindTV — Where Childhood Never Ended</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📺</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Share+Tech+Mono&family=Special+Elite&family=Courier+Prime&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/global.css?v=3">
+  <link rel="stylesheet" href="css/boot.css?v=3">
+</head>
+<body>
+
+<!-- ============================================================
+     BOOT STAGE — Full black screen, click to start
+============================================================ -->
+<div id="boot-stage">
+
+  <!-- Power flash -->
+  <div id="power-flash"></div>
+
+  <!-- Full-screen static canvas (boot) -->
+  <canvas id="boot-static"></canvas>
+
+  <!-- REWINDTV Logo (hidden initially) -->
+  <div id="boot-logo">
+    <div id="logo-main">REWIND<span style="color:var(--phosphor-dim)">◈</span>TV</div>
+    <div id="logo-sub">Est. 1990 — Present</div>
+    <div id="logo-tagline">Where Childhood Never Ended</div>
+
+    <!-- Loading bar -->
+    <div id="boot-loading" class="cursor">Loading Memories</div>
+    <div id="boot-progress-wrap">
+      <div id="boot-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- Click prompt (before user clicks) -->
+  <div id="click-prompt"
+    style="
+      position:absolute;
+      bottom: 60px;
+      left:0;right:0;
+      text-align:center;
+      font-family:var(--font-mono);
+      font-size:0.75rem;
+      color:#1a2a1a;
+      letter-spacing:0.4em;
+      text-transform:uppercase;
+      animation: blink 1.5s ease-in-out infinite;
+    ">
+    [ CLICK ANYWHERE TO POWER ON ]
+  </div>
+
+</div>
+
+<!-- ============================================================
+     TONIGHT'S LINEUP — Appears after boot sequence
+     Real data from the schedule engine, not a fake choice —
+     era is global/automatic now (see js/schedule.js).
+============================================================ -->
+<div id="era-selector">
+  <div class="era-card">
+    <!-- Corner decorations -->
+    <div class="corner tl"></div>
+    <div class="corner tr"></div>
+    <div class="corner bl"></div>
+    <div class="corner br"></div>
+
+    <div class="era-card-title" id="lineup-era-title">Now Playing</div>
+    <div class="era-card-sub" id="lineup-era-sub">Channel surf, any decade</div>
+
+    <div class="era-options" id="lineup-options">
+      <!-- Populated by boot.js from the channel list + playlists -->
+    </div>
+
+    <button id="tune-in-btn">📺 &nbsp; Tune In</button>
+  </div>
+</div>
+
+<!-- ============================================================
+     BOTTOM STATUS
+============================================================ -->
+<div id="boot-status">RewindTV v1.0 &nbsp;•&nbsp; Signal Ready</div>
+
+<script src="js/sound.js?v=3"></script>
+<script src="js/static-fx.js?v=3"></script>
+<script src="js/data.js?v=3"></script>
+<script src="js/playlists.js?v=3"></script>
+<script src="js/boot.js?v=3"></script>
+</body>
+</html>
