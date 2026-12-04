@@ -1,16 +1,16 @@
 // ============================================================
 // REWINDTV — CONFIGURATION
-// Paste your TMDB credentials here
+// Copy this file to js/config.js and paste your TMDB credentials there
 // DO NOT commit this file to GitHub or share publicly
 // ============================================================
 
 const CONFIG = {
 
   // From TMDB Settings → API → API Key (v3)
-  TMDB_API_KEY: '65c29c9b133a04f8bfc60c7cdeffd1cd',
+  TMDB_API_KEY: 'YOUR_TMDB_API_KEY',
 
   // From TMDB Settings → API → API Read Access Token (v4 Bearer)
-  TMDB_ACCESS_TOKEN: 'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI2NWMyOWM5YjEzM2EwNGY4YmZjNjBjN2NkZWZmZDFjZCIsIm5iZiI6MTc4NDIyOTU5OS44NDcwMDAxLCJzdWIiOiI2YTU5MmVkZmU2YWZiNmI0Zjg0M2U3MTUiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.Td4n05C9uozEDmSozYaTtRfw-r62K9pt0UfakvYGqrQ',
+  TMDB_ACCESS_TOKEN: 'YOUR_TMDB_READ_ACCESS_TOKEN',
 
   // TMDB Image base URL
   TMDB_IMG_BASE: 'https://image.tmdb.org/t/p/',
